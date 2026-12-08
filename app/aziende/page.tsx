@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LogoMarquee from "../logo-marquee";
+import SiteFooter from "../site-footer";
 
 export const metadata: Metadata = {
   title: "Per le aziende — Helico",
@@ -113,10 +114,7 @@ export default function AziendePage() {
         </div>
       </section>
 
-      <footer className="mx-auto flex min-h-20 w-[min(1120px,calc(100%-48px))] items-center justify-between gap-4 text-sm text-[#45464a]">
-        <span>helico</span>
-        <Link href="/">Torna ai corsi</Link>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

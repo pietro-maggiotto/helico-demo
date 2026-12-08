@@ -1,6 +1,8 @@
 import SmoothAnchor from "./smooth-anchor";
 import IPhoneShowcase from "./iphone-showcase";
 import LogoMarquee from "./logo-marquee";
+import SiteFooter from "./site-footer";
+import WaitlistForm from "./waitlist-form";
 
 const courses = [
   {
@@ -128,34 +130,11 @@ export default function Home() {
             <h2>Entra nella lista d&apos;attesa.</h2>
             <p>Ricevi un aggiornamento quando si aprono le iscrizioni.</p>
           </div>
-          <div className="waitlist-form">
-            <label htmlFor="waitlist-email">La tua email</label>
-            <div className="waitlist-controls">
-              <input
-                id="waitlist-email"
-                type="email"
-                disabled
-                placeholder="Modulo in apertura"
-              />
-              <button type="button" disabled>
-                Presto disponibile
-              </button>
-            </div>
-          </div>
+          <WaitlistForm />
         </div>
       </section>
 
-      <footer className="home-footer">
-        <SmoothAnchor
-          href="#inizio"
-          className="home-brand"
-          aria-label="Torna all'inizio"
-        >
-          helico
-        </SmoothAnchor>
-        <p>Impara un mestiere. Costruisci il tuo futuro.</p>
-        <a href="/aziende">Per le aziende</a>
-      </footer>
+      <SiteFooter onHome />
 
     </main>
   );
