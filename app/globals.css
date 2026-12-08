@@ -1784,3 +1784,68 @@ strong {
     margin-top: 64px;
   }
 }
+
+/* Selettore lingua */
+.home-nav-end {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.4vw, 28px);
+}
+
+.lang-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lang-switch a,
+.lang-switch span {
+  display: inline-flex;
+  min-width: 30px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.lang-switch span {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+.lang-switch a {
+  color: var(--color-secondary);
+  transition: color 180ms ease;
+}
+
+.lang-switch a:hover {
+  color: var(--color-ink);
+}
+
+@media (max-width: 479px) {
+  /* Su telefono resta solo il tasto per passare all'altra lingua. */
+  .lang-switch span {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .home-nav {
+    padding-inline: 14px;
+  }
+
+  .home-nav-links,
+  .home-nav-end {
+    gap: 8px;
+  }
+
+  .home-nav-links {
+    font-size: 13px;
+  }
+}

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import type { Lang } from "./i18n";
 
 const logos = [
   { name: "Ariston Group", file: "ariston-group", width: 134, height: 35 },
@@ -12,11 +13,11 @@ const logos = [
   { name: "Gemmo", file: "gemmo", width: 105, height: 44 },
 ];
 
-export default function LogoMarquee() {
+export default function LogoMarquee({ lang }: { lang: Lang }) {
   return (
     <div className="logo-strip">
       <p id="loghi-titolo" className="logo-strip-title">
-        Ci hanno già scelto
+        {lang === "it" ? "Ci hanno già scelto" : "Already chosen by"}
       </p>
       <div className="logo-marquee">
         {[false, true].map((isCopy) => (

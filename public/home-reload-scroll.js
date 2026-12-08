@@ -1,6 +1,6 @@
 const navigation = performance.getEntriesByType("navigation")[0];
 
-if (location.pathname === "/" && navigation?.type === "reload") {
+if (["/", "/en"].includes(location.pathname) && navigation?.type === "reload") {
   history.scrollRestoration = "manual";
 
   const restoreScrollRestoration = () => {

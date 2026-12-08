@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
   BarChart3,
   BookOpen,
@@ -13,42 +13,173 @@ import {
   Play,
   type LucideIcon,
 } from "lucide-react";
+import type { Lang } from "./i18n";
 
-const features = [
-  {
-    label: "Lezioni",
-    title: "Lezioni che vanno al punto.",
-    description:
-      "Video brevi e pratici, una lezione alla volta. Sai sempre dove sei e cosa viene dopo.",
+const copy = {
+  it: {
+    features: [
+      {
+        label: "Lezioni",
+        title: "Lezioni che vanno al punto.",
+        description:
+          "Video brevi e pratici, una lezione alla volta. Sai sempre dove sei e cosa viene dopo.",
+      },
+      {
+        label: "Fotocamera",
+        title: "Inquadra. Fatto.",
+        description:
+          "Fotografa il tuo lavoro o un contatore: il coach riconosce subito cosa stai guardando.",
+      },
+      {
+        label: "Coach AI",
+        title: "Un coach sempre acceso.",
+        description:
+          "Ti dice cosa va bene, cosa correggere e come lavorare in sicurezza. In qualsiasi momento.",
+      },
+      {
+        label: "Progressi",
+        title: "Vedi quanto manca.",
+        description:
+          "Lezioni completate, esercizi corretti e il traguardo, a colpo d'occhio.",
+      },
+    ],
+    featureNav: "Funzioni dell'app",
+    tabs: ["Corso", "Fotocamera", "Coach", "Progressi"],
+    course: {
+      aria: "Schermata Corso: lezioni di elettricista, lezione 12 in corso",
+      title: "Il tuo corso",
+      module: "Elettricista · Modulo 3 di 8",
+      currentLabel: "In corso",
+      lesson: "Lezione 12",
+      lessonTitle: "Interruttore e punto luce",
+      resume: "Riprendi",
+      lessons: [
+        "10 · Sicurezza e messa a terra",
+        "11 · Cavi e sezioni",
+        "12 · Interruttore e punto luce",
+        "13 · Il deviatore",
+        "14 · Prese e linee dedicate",
+      ],
+      rowCurrent: "in corso",
+    },
+    camera: {
+      aria: "Schermata Fotocamera: inquadratura del contatore pronta per l'esercizio",
+      pill: "Esercizio 12 · Lettura contatore",
+      detected: "Contatore rilevato",
+      hint: "Inquadra il display del contatore",
+      mode: "FOTO",
+    },
+    coach: {
+      aria: "Schermata Coach AI: conversazione sul lavoro elettrico con il coach online",
+      title: "Coach AI",
+      messages: [
+        "Ho fatto la lettura, è giusta?",
+        "Sì, la lettura è corretta. Ricorda: prima di aprire il quadro verifica sempre l'assenza di tensione con il tester.",
+        "Perfetto, e adesso?",
+        "Passa alla lezione 13, il deviatore. Ci vogliono circa 20 minuti.",
+      ],
+      input: "Scrivi al coach…",
+    },
+    progress: {
+      aria: "Schermata Progressi: 12 di 28 lezioni completate e attività settimanale",
+      title: "Progressi",
+      ring: "12 di 28",
+      ringLabel: "lezioni",
+      remaining: "Mancano 16 lezioni · circa 7 settimane",
+      exercises: "esercizi corretti",
+      practice: "di pratica",
+      week: "Questa settimana",
+      days: ["L", "M", "M", "G", "V", "S", "D"],
+      milestoneLabel: "Prossimo traguardo",
+      milestone: "Attestato di metà corso · tra 2 lezioni",
+    },
   },
-  {
-    label: "Fotocamera",
-    title: "Inquadra. Fatto.",
-    description:
-      "Fotografa il tuo lavoro o un contatore: il coach riconosce subito cosa stai guardando.",
+  en: {
+    features: [
+      {
+        label: "Lessons",
+        title: "Lessons that get to the point.",
+        description:
+          "Short, practical videos, one lesson at a time. You always know where you are and what comes next.",
+      },
+      {
+        label: "Camera",
+        title: "Point. Done.",
+        description:
+          "Take a photo of your work or a meter: the coach knows right away what you're looking at.",
+      },
+      {
+        label: "AI Coach",
+        title: "A coach that's always on.",
+        description:
+          "It tells you what's right, what to fix and how to work safely. Any time.",
+      },
+      {
+        label: "Progress",
+        title: "See how far to go.",
+        description:
+          "Completed lessons, reviewed exercises and the finish line, at a glance.",
+      },
+    ],
+    featureNav: "App features",
+    tabs: ["Course", "Camera", "Coach", "Progress"],
+    course: {
+      aria: "Course screen: electrician lessons, lesson 12 in progress",
+      title: "Your course",
+      module: "Electrician · Module 3 of 8",
+      currentLabel: "In progress",
+      lesson: "Lesson 12",
+      lessonTitle: "Switch and light point",
+      resume: "Resume",
+      lessons: [
+        "10 · Safety and earthing",
+        "11 · Cables and sizing",
+        "12 · Switch and light point",
+        "13 · The two-way switch",
+        "14 · Sockets and dedicated lines",
+      ],
+      rowCurrent: "now",
+    },
+    camera: {
+      aria: "Camera screen: the meter framed and ready for the exercise",
+      pill: "Exercise 12 · Meter reading",
+      detected: "Meter detected",
+      hint: "Frame the meter display",
+      mode: "PHOTO",
+    },
+    coach: {
+      aria: "AI Coach screen: a conversation about electrical work with the coach online",
+      title: "AI Coach",
+      messages: [
+        "I took the reading, is it right?",
+        "Yes, the reading is correct. Remember: before opening the panel, always check there's no voltage with the tester.",
+        "Great, what's next?",
+        "Move on to lesson 13, the two-way switch. It takes about 20 minutes.",
+      ],
+      input: "Message the coach…",
+    },
+    progress: {
+      aria: "Progress screen: 12 of 28 lessons completed and weekly activity",
+      title: "Progress",
+      ring: "12 of 28",
+      ringLabel: "lessons",
+      remaining: "16 lessons to go · about 7 weeks",
+      exercises: "exercises reviewed",
+      practice: "of practice",
+      week: "This week",
+      days: ["M", "T", "W", "T", "F", "S", "S"],
+      milestoneLabel: "Next milestone",
+      milestone: "Mid-course certificate · in 2 lessons",
+    },
   },
-  {
-    label: "Coach AI",
-    title: "Un coach sempre acceso.",
-    description:
-      "Ti dice cosa va bene, cosa correggere e come lavorare in sicurezza. In qualsiasi momento.",
-  },
-  {
-    label: "Progressi",
-    title: "Vedi quanto manca.",
-    description:
-      "Lezioni completate, esercizi corretti e il traguardo, a colpo d'occhio.",
-  },
-] as const;
+};
 
 type FeatureIndex = 0 | 1 | 2 | 3;
 
-const tabs: { label: string; icon: LucideIcon }[] = [
-  { label: "Corso", icon: BookOpen },
-  { label: "Fotocamera", icon: Camera },
-  { label: "Coach", icon: MessageCircle },
-  { label: "Progressi", icon: BarChart3 },
-];
+const tabIcons: LucideIcon[] = [BookOpen, Camera, MessageCircle, BarChart3];
+
+const LangContext = createContext<Lang>("it");
+const useCopy = () => copy[useContext(LangContext)];
 
 function StatusBar() {
   return (
@@ -88,51 +219,55 @@ function StatusBar() {
 }
 
 function AppTabBar({ activeIndex }: { activeIndex: FeatureIndex }) {
+  const { tabs } = useCopy();
+
   return (
     <div className="iphone-tab-bar" aria-hidden="true">
-      {tabs.map(({ label, icon: Icon }, index) => (
-        <div
-          className={`iphone-tab${index === activeIndex ? " is-active" : ""}`}
-          key={label}
-        >
-          <Icon size={18} strokeWidth={1.8} />
-          <span>{label}</span>
-        </div>
-      ))}
+      {tabs.map((label, index) => {
+        const Icon = tabIcons[index];
+        return (
+          <div
+            className={`iphone-tab${index === activeIndex ? " is-active" : ""}`}
+            key={label}
+          >
+            <Icon size={18} strokeWidth={1.8} />
+            <span>{label}</span>
+          </div>
+        );
+      })}
     </div>
   );
 }
 
 function CourseScreen() {
-  const lessons = [
-    { title: "10 · Sicurezza e messa a terra", status: "done" },
-    { title: "11 · Cavi e sezioni", status: "done" },
-    { title: "12 · Interruttore e punto luce", status: "current" },
-    { title: "13 · Il deviatore", status: "locked" },
-    { title: "14 · Prese e linee dedicate", status: "locked" },
-  ] as const;
+  const t = useCopy().course;
+  const statuses = ["done", "done", "current", "locked", "locked"];
+  const lessons = t.lessons.map((title, index) => ({
+    title,
+    status: statuses[index],
+  }));
 
   return (
     <div
       className="iphone-app-screen iphone-app-screen--course"
       role="img"
-      aria-label="Schermata Corso: lezioni di elettricista, lezione 12 in corso"
+      aria-label={t.aria}
     >
       <StatusBar />
       <div className="iphone-screen-content course-content">
-        <h3>Il tuo corso</h3>
-        <p className="course-module">Elettricista · Modulo 3 di 8</p>
+        <h3>{t.title}</h3>
+        <p className="course-module">{t.module}</p>
         <article className="current-lesson">
           <div className="lesson-thumbnail" aria-hidden="true">
             <Play size={22} fill="white" strokeWidth={1.5} />
           </div>
           <div className="current-lesson-copy">
-            <span className="current-lesson-label">In corso</span>
-            <strong>Lezione 12</strong>
-            <span>Interruttore e punto luce</span>
+            <span className="current-lesson-label">{t.currentLabel}</span>
+            <strong>{t.lesson}</strong>
+            <span>{t.lessonTitle}</span>
             <small>18 min</small>
           </div>
-          <span className="resume-pill">Riprendi</span>
+          <span className="resume-pill">{t.resume}</span>
         </article>
         <div className="course-lesson-list">
           {lessons.map((lesson) => (
@@ -149,7 +284,7 @@ function CourseScreen() {
               )}
               <span className="course-lesson-title">{lesson.title}</span>
               {lesson.status === "current" && (
-                <small className="lesson-current-label">in corso</small>
+                <small className="lesson-current-label">{t.rowCurrent}</small>
               )}
             </div>
           ))}
@@ -161,11 +296,13 @@ function CourseScreen() {
 }
 
 function CameraScreen() {
+  const t = useCopy().camera;
+
   return (
     <div
       className="iphone-app-screen iphone-app-screen--camera"
       role="img"
-      aria-label="Schermata Fotocamera: inquadratura del contatore pronta per l'esercizio"
+      aria-label={t.aria}
     >
       <StatusBar />
       <Image
@@ -176,9 +313,9 @@ function CameraScreen() {
         className="camera-photo"
       />
       <div className="camera-photo-shade" aria-hidden="true" />
-      <div className="camera-top-pill">Esercizio 12 · Lettura contatore</div>
+      <div className="camera-top-pill">{t.pill}</div>
       <div className="camera-focus">
-        <span className="camera-detected">Contatore rilevato</span>
+        <span className="camera-detected">{t.detected}</span>
         <div className="camera-frame" aria-hidden="true">
           <span />
           <span />
@@ -187,11 +324,11 @@ function CameraScreen() {
         </div>
       </div>
       <div className="camera-controls">
-        <p>Inquadra il display del contatore</p>
+        <p>{t.hint}</p>
         <div className="camera-shutter" aria-hidden="true">
           <span />
         </div>
-        <span className="camera-mode">FOTO</span>
+        <span className="camera-mode">{t.mode}</span>
       </div>
       <AppTabBar activeIndex={1} />
     </div>
@@ -199,16 +336,18 @@ function CameraScreen() {
 }
 
 function CoachScreen() {
+  const t = useCopy().coach;
+
   return (
     <div
       className="iphone-app-screen iphone-app-screen--coach"
       role="img"
-      aria-label="Schermata Coach AI: conversazione sul lavoro elettrico con il coach online"
+      aria-label={t.aria}
     >
       <StatusBar />
       <div className="iphone-screen-content coach-content">
         <header className="coach-header">
-          <h3>Coach AI</h3>
+          <h3>{t.title}</h3>
           <span className="coach-online-dot" />
           <span>Online</span>
         </header>
@@ -221,21 +360,20 @@ function CoachScreen() {
               height={39}
               className="coach-photo-thumb"
             />
-            <span>Ho fatto la lettura, è giusta?</span>
+            <span>{t.messages[0]}</span>
           </div>
           <div className="coach-message coach-message--coach">
-            Sì, la lettura è corretta. Ricorda: prima di aprire il quadro verifica
-            sempre l&apos;assenza di tensione con il tester.
+            {t.messages[1]}
           </div>
           <div className="coach-message coach-message--user">
-            Perfetto, e adesso?
+            {t.messages[2]}
           </div>
           <div className="coach-message coach-message--coach">
-            Passa alla lezione 13, il deviatore. Ci vogliono circa 20 minuti.
+            {t.messages[3]}
           </div>
         </div>
         <div className="coach-input">
-          <span>Scrivi al coach…</span>
+          <span>{t.input}</span>
           <Mic size={17} aria-hidden="true" />
         </div>
       </div>
@@ -245,25 +383,23 @@ function CoachScreen() {
 }
 
 function ProgressScreen() {
-  const bars = [
-    { day: "L", height: "38%" },
-    { day: "M", height: "55%" },
-    { day: "M", height: "44%" },
-    { day: "G", height: "78%", today: true },
-    { day: "V", height: "62%" },
-    { day: "S", height: "35%" },
-    { day: "D", height: "48%" },
-  ];
+  const t = useCopy().progress;
+  const heights = ["38%", "55%", "44%", "78%", "62%", "35%", "48%"];
+  const bars = t.days.map((day, index) => ({
+    day,
+    height: heights[index],
+    today: index === 3,
+  }));
 
   return (
     <div
       className="iphone-app-screen iphone-app-screen--progress"
       role="img"
-      aria-label="Schermata Progressi: 12 di 28 lezioni completate e attività settimanale"
+      aria-label={t.aria}
     >
       <StatusBar />
       <div className="iphone-screen-content progress-content">
-        <h3>Progressi</h3>
+        <h3>{t.title}</h3>
         <div className="progress-ring">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <circle className="progress-ring-track" cx="60" cy="60" r="52" />
@@ -277,25 +413,23 @@ function ProgressScreen() {
             />
           </svg>
           <div className="progress-ring-label">
-            <strong>12 di 28</strong>
-            <span>lezioni</span>
+            <strong>{t.ring}</strong>
+            <span>{t.ringLabel}</span>
           </div>
         </div>
-        <p className="progress-remaining">
-          Mancano 16 lezioni · circa 7 settimane
-        </p>
+        <p className="progress-remaining">{t.remaining}</p>
         <div className="progress-stats">
           <div>
             <strong>34</strong>
-            <span>esercizi corretti</span>
+            <span>{t.exercises}</span>
           </div>
           <div>
             <strong>26 h</strong>
-            <span>di pratica</span>
+            <span>{t.practice}</span>
           </div>
         </div>
         <section className="weekly-progress">
-          <h4>Questa settimana</h4>
+          <h4>{t.week}</h4>
           <div className="weekly-chart">
             {bars.map(({ day, height, today }, index) => (
               <div className="weekly-bar-column" key={`${day}-${index}`}>
@@ -309,8 +443,8 @@ function ProgressScreen() {
           </div>
         </section>
         <div className="next-milestone">
-          <span>Prossimo traguardo</span>
-          <strong>Attestato di metà corso · tra 2 lezioni</strong>
+          <span>{t.milestoneLabel}</span>
+          <strong>{t.milestone}</strong>
         </div>
       </div>
       <AppTabBar activeIndex={3} />
@@ -338,7 +472,8 @@ function IPhoneFrame({ activeIndex }: { activeIndex: FeatureIndex }) {
   );
 }
 
-export default function IPhoneShowcase() {
+export default function IPhoneShowcase({ lang }: { lang: Lang }) {
+  const { features, featureNav } = copy[lang];
   const [activeIndex, setActiveIndex] = useState<FeatureIndex>(0);
   const triggers = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -350,7 +485,7 @@ export default function IPhoneShowcase() {
             const index = Number(
               (entry.target as HTMLDivElement).dataset.featureIndex,
             );
-            if (index >= 0 && index < features.length) {
+            if (index >= 0 && index < screens.length) {
               setActiveIndex(index as FeatureIndex);
             }
           }
@@ -381,6 +516,7 @@ export default function IPhoneShowcase() {
   }
 
   return (
+    <LangContext value={lang}>
     <div className="iphone-showcase">
       <div className="iphone-showcase-desktop">
         <div className="iphone-showcase-scroll">
@@ -393,7 +529,7 @@ export default function IPhoneShowcase() {
               <div className="iphone-feature-device">
                 <IPhoneFrame activeIndex={activeIndex} />
               </div>
-              <nav className="iphone-feature-nav" aria-label="Funzioni dell'app">
+              <nav className="iphone-feature-nav" aria-label={featureNav}>
                 {features.map((feature, index) => (
                   <button
                     className={
@@ -441,5 +577,6 @@ export default function IPhoneShowcase() {
         })}
       </div>
     </div>
+    </LangContext>
   );
 }
