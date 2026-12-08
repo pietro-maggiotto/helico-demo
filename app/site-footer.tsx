@@ -66,8 +66,20 @@ export default function SiteFooter({ onHome = false }: SiteFooterProps) {
         </div>
 
         <div className="site-footer-legal">
-          <p>© 2026 Helico S.r.l.</p>
-          <p>P.IVA 04871230261</p>
+          <p>© 2026 Helico S.r.l., P.IVA 04871230261</p>
+          <nav aria-label="Note legali">
+            <ul>
+              <li>
+                <Link href="/note-legali#privacy">Privacy</Link>
+              </li>
+              <li>
+                <Link href="/note-legali#cookie">Cookie</Link>
+              </li>
+              <li>
+                <Link href="/note-legali#termini">Termini</Link>
+              </li>
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

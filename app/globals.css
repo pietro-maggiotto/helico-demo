@@ -1306,6 +1306,7 @@ strong {
 }
 
 .business-link {
+  gap: 8px;
   color: #0066cc;
   white-space: nowrap;
 }
@@ -1742,16 +1743,22 @@ strong {
 .site-footer-legal {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 4px 24px;
   margin-top: 40px;
-  padding-top: 20px;
+  padding-top: 12px;
   border-top: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
   font-size: 0.8125rem;
 }
 
 .site-footer-legal p {
   margin: 0;
+}
+
+.site-footer-legal ul {
+  display: flex;
+  gap: 20px;
 }
 
 @media (min-width: 768px) {

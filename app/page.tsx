@@ -97,7 +97,7 @@ export default function Home() {
                 <div className="course-footer">
                   <strong className="course-price">€699</strong>
                   <SmoothAnchor className="course-link" href="#lista-attesa">
-                    Scopri il corso <span aria-hidden="true">→</span>
+                    Entra in lista <span aria-hidden="true">→</span>
                   </SmoothAnchor>
                 </div>
               </article>

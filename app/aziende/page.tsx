@@ -39,7 +39,7 @@ export default function AziendePage() {
           </p>
           <Link
             href="#contatto"
-            className="mt-8 inline-flex min-h-14 items-center justify-center rounded-full bg-[#2447c8] px-6 text-sm font-semibold text-white transition-transform active:scale-[0.97]"
+            className="mt-8 inline-flex min-h-14 items-center justify-center rounded-full bg-[#2447c8] px-6 text-sm font-semibold text-white! transition-transform active:scale-[0.97]"
           >
             Parliamo della tua squadra
           </Link>
