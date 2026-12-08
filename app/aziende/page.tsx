@@ -69,7 +69,9 @@ export default function AziendePage() {
         </dl>
       </section>
 
-      <LogoMarquee />
+      <section className="mx-auto w-[min(1120px,calc(100%-48px))] border-t border-black/15 py-8 md:py-10">
+        <LogoMarquee />
+      </section>
 
       <section
         id="contatto"

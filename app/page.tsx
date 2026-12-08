@@ -1,5 +1,6 @@
 import SmoothAnchor from "./smooth-anchor";
 import IPhoneShowcase from "./iphone-showcase";
+import LogoMarquee from "./logo-marquee";
 
 const courses = [
   {
@@ -115,6 +116,9 @@ export default function Home() {
           <a className="text-link business-link" href="/aziende">
             Scopri il percorso aziende <span aria-hidden="true">→</span>
           </a>
+        </div>
+        <div className="content-wrap business-logos">
+          <LogoMarquee />
         </div>
       </section>
 

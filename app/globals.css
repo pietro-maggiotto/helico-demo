@@ -1571,7 +1571,35 @@ strong {
   }
 }
 
-/* Carosello loghi (pagina aziende) */
+/* Carosello loghi (home e pagina aziende) */
+.business-logos {
+  padding-top: 2rem;
+}
+
+.logo-strip {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.logo-strip-title {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .business-logos {
+    padding-top: 2.5rem;
+  }
+
+  .logo-strip {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem;
+  }
+}
+
 .logo-marquee {
   --logo-gap: 3.25rem;
   --logo-scale: 0.82;
