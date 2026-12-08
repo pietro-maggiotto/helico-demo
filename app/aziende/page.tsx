@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import LogoMarquee from "../logo-marquee";
 
 export const metadata: Metadata = {
   title: "Per le aziende — Helico",
@@ -67,6 +68,8 @@ export default function AziendePage() {
           </p>
         </dl>
       </section>
+
+      <LogoMarquee />
 
       <section
         id="contatto"

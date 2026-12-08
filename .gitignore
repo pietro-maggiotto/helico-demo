@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# loghi originali, non usati dal sito
+/public/images/loghi/originali/
